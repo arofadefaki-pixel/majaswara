@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MAJASWARA - Media Pasinaon Basa Jawa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5D2E12;
+            --secondary: #B8860B;
+            --accent: #ef4444; 
+            --bg: #FDFBF7;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg); 
+            background-image: url('https://www.transparenttextures.com/patterns/batik-fractal.png');
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(93, 46, 18, 0.1);
+        }
+
+        .nav-link.active { color: #8B0000; border-bottom: 3px solid #8B0000; }
+        
+        .tab-active {
+            background-color: var(--primary) !important;
+            color: white !important;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 0.85rem 1.5rem;
+            border-radius: 1.25rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .btn-red { background-color: #ef4444; color: white; }
+        .btn-amber { background-color: #f59e0b; color: white; }
+        .btn-accent { background-color: #5D2E12; color: white; }
+
+        .btn-quiz-anim {
+            animation: pulse-red 2s infinite;
+            border: 3px solid white;
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .spinner {
+            border: 3px solid rgba(0,0,0,0.1);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border-left-color: var(--primary);
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (min-width: 768px) {
+            .btn-action { width: auto; min-width: 180px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="glass-morphism shadow-md px-4 md:px-8 py-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('beranda')">
+                <div class="bg-primary p-2 rounded-xl text-white shadow-lg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-primary uppercase leading-none">MAJASWARA</h1>
+                    <p class="text-[8px] font-bold text-secondary uppercase tracking-widest">Tembang Dolanan Mojokerto</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+                <button onclick="navigate('beranda')" id="nav-beranda" class="nav-link active font-bold text-[10px] uppercase tracking-widest py-2">Beranda</button>
+                <button onclick="navigate('capaian')" id="nav-capaian" class="nav-link font-bold text-[10px] uppercase tracking-widest py-2">Capaian</button>
+                <button onclick="navigate('musik')" id="nav-musik" class="nav-link font-bold text-[10px] uppercase tracking-widest py-2">Playlist</button>
+                <button onclick="navigate('kamus')" id="nav-kamus" class="nav-link font-bold text-[10px] uppercase tracking-widest py-2">Kamus</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 md:p-8">
+        
+        <!-- Home Section -->
+        <section id="sec-beranda" class="py-12 md:py-32">
+            <div class="max-w-3xl mx-auto text-center space-y-10">
+                <h2 class="text-5xl md:text-7xl font-black text-primary leading-tight">Sinau Basa Jawa <br><span class="text-secondary italic">Luwih Nyenengake</span></h2>
+                <p class="text-xl text-gray-600 leading-relaxed italic max-w-2xl mx-auto px-4">
+                    "Sugeng rawuh! Ayo nembang bareng 10 tembang khas Mojokerto, kuis seru, lan kamus interaktif."
+                </p>
+                <div class="flex justify-center pt-4">
+                    <button onclick="navigate('musik')" class="bg-amber-400 text-black border-2 border-amber-500 hover:bg-amber-500 px-12 py-5 rounded-2xl font-black uppercase shadow-2xl hover:scale-105 transition-all tracking-wider text-lg">
+                        Mulai Nembang
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievement Section -->
+        <section id="sec-capaian" class="hidden py-10">
+            <div class="max-w-6xl mx-auto text-center">
+                <h2 class="text-4xl font-black text-primary mb-4">Capaian Pembelajaran (CP)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-morphism p-8 rounded-3xl border-t-8 border-primary">
+                        <h4 class="font-bold text-xl mb-3 text-primary uppercase">Menyimak</h4>
+                        <p class="text-gray-600 text-sm">Menganalisis gagasan lan pesan moral saking teks tembang dolanan Mojokerto.</p>
+                    </div>
+                    <div class="glass-morphism p-8 rounded-3xl border-t-8 border-secondary">
+                        <h4 class="font-bold text-xl mb-3 text-primary uppercase">Membaca</h4>
+                        <p class="text-gray-600 text-sm">Memahami kosakata (tembung angel) lan latar sejarah Trowulan.</p>
+                    </div>
+                    <div class="glass-morphism p-8 rounded-3xl border-t-8 border-red-800">
+                        <h4 class="font-bold text-xl mb-3 text-primary uppercase">Berbicara</h4>
+                        <p class="text-gray-600 text-sm">Menyanyikan tembang dolanan kanthi pelafalan ingkang tepat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Music Section -->
+        <section id="sec-musik" class="hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="glass-morphism rounded-[2.5rem] p-8 shadow-xl relative">
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                            <div class="flex-grow text-center md:text-left">
+                                <h3 id="current-title" class="text-3xl font-black text-primary">Pilih Tembang</h3>
+                                <p id="current-info" class="text-xs text-secondary font-bold uppercase tracking-widest mt-1">Klik dhaptar lagu ing sisih tengen</p>
+                            </div>
+                            <div class="flex flex-col items-center md:items-end gap-3 w-full md:w-auto">
+                                <a id="yt-link-btn" href="#" target="_blank" class="hidden btn-action btn-red">
+                                    Nonton Video
+                                </a>
+                                <button id="btn-guru-ai" onclick="openGuruAI()" class="hidden btn-action btn-amber">
+                                    Nyuwun Pirsa AI
+                                </button>
+                                <button id="btn-quiz" onclick="startQuiz()" class="hidden btn-action btn-accent btn-quiz-anim">
+                                    📝 KUIS
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="learning-content" class="mt-8 hidden">
+                            <div class="flex border-b-2 border-gray-100 mb-0">
+                                <button onclick="switchTab('lyric')" id="tab-lyric" class="px-6 py-3 font-bold text-[10px] uppercase tracking-wider tab-active">📜 Lirik</button>
+                                <button onclick="switchTab('translation')" id="tab-translation" class="px-6 py-3 font-bold text-[10px] uppercase tracking-wider text-gray-400">🇮🇩 Terjemahan</button>
+                                <button onclick="switchTab('meaning')" id="tab-meaning" class="px-6 py-3 font-bold text-[10px] uppercase tracking-wider text-gray-400">💡 Isi Tembang</button>
+                            </div>
+                            <div class="bg-white p-8 rounded-b-3xl border-x-2 border-b-2 border-gray-50 min-h-[300px]">
+                                <div id="content-lyric" class="text-2xl leading-relaxed font-serif italic text-gray-800"></div>
+                                <div id="content-translation" class="hidden text-xl leading-relaxed text-gray-500 italic"></div>
+                                <div id="content-meaning" class="hidden">
+                                    <h4 class="font-black text-primary uppercase text-sm mb-4 border-b pb-2">Makna & Pesan Moral</h4>
+                                    <div id="meaning-text" class="text-lg leading-relaxed text-gray-700 italic"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4">
+                    <div class="glass-morphism rounded-[2rem] p-6 shadow-lg max-h-[600px] overflow-y-auto">
+                        <h4 class="font-black text-primary mb-4 text-xs tracking-widest uppercase">🎶 Playlist (10 Tembang)</h4>
+                        <div id="playlist-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kamus Section -->
+        <section id="sec-kamus" class="hidden py-10">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-4xl font-black text-primary mb-6">Kamus Tembung Angel</h2>
+                <div class="mb-8 flex gap-2">
+                    <input type="text" id="kamus-search" onkeydown="if(event.key==='Enter') searchKamusAI()" placeholder="Goleki tembung mawi AI..." class="w-full p-4 rounded-2xl border-2 border-amber-100 outline-none">
+                    <button id="btn-kamus-ai" onclick="searchKamusAI()" class="bg-primary text-white px-8 rounded-2xl font-bold flex items-center justify-center min-w-[120px]">
+                        <span id="kamus-btn-text">Goleki</span>
+                        <div id="kamus-btn-spinner" class="spinner hidden"></div>
+                    </button>
+                </div>
+                <div id="kamus-result-ai" class="hidden mb-8 p-8 bg-white rounded-[2rem] border-2 border-primary shadow-xl animate-fade-in">
+                    <h4 id="kamus-word" class="text-2xl font-black text-primary uppercase mb-2"></h4>
+                    <p id="kamus-meaning" class="text-xl text-gray-700 italic leading-relaxed"></p>
+                </div>
+                <div id="kamus-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Guru AI Modal -->
+    <div id="guru-modal" class="fixed inset-0 bg-black/60 z-[110] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-[2.5rem] w-full max-w-lg p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-black text-primary">👨‍🏫 Guru AI Majaswara</h3>
+                <button onclick="closeGuruAI()" class="text-gray-400 text-3xl">&times;</button>
+            </div>
+            <div class="space-y-4">
+                <div class="relative">
+                    <input type="text" id="ai-input" onkeydown="if(event.key==='Enter') askAI()" class="w-full p-5 rounded-2xl border-2 border-amber-100 outline-none pr-16" placeholder="Tulis pitakonmu...">
+                    <button id="btn-ask-ai" onclick="askAI()" class="absolute right-3 top-3 bg-primary text-white p-2 rounded-xl">➤</button>
+                </div>
+                <div id="ai-response" class="hidden mt-4 p-5 bg-amber-50 rounded-2xl border border-amber-100 max-h-[250px] overflow-y-auto">
+                    <div id="ai-loading" class="hidden text-center py-2"><div class="spinner"></div></div>
+                    <div id="ai-text" class="text-sm leading-relaxed text-gray-700 italic"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 bg-black/90 z-[100] hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white rounded-[3rem] w-full max-w-2xl p-10 shadow-2xl relative">
+            <button onclick="closeQuiz()" class="absolute top-6 right-6 text-gray-400 text-3xl hover:text-primary">&times;</button>
+            <div id="quiz-content">
+                <p id="quiz-q-count" class="text-xs font-bold text-secondary uppercase mb-2"></p>
+                <h3 id="quiz-question" class="text-2xl font-bold text-gray-800 mb-8 leading-snug"></h3>
+                <div id="quiz-options" class="grid grid-cols-1 gap-4"></div>
+            </div>
+            <div id="quiz-result" class="hidden text-center py-10">
+                <h2 class="text-4xl font-black text-primary mb-2">Bijimu:</h2>
+                <div class="text-7xl font-black text-accent mb-4" id="final-score">0</div>
+                <p id="result-msg" class="text-xl text-gray-600 italic mb-8"></p>
+                <button onclick="closeQuiz()" class="bg-primary text-white px-10 py-4 rounded-2xl font-black shadow-xl uppercase tracking-widest">Balik</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = ""; // API Key disuntikkan secara otomatis
+
+        const dictionary = {
+            "kanca": "Teman", "dolan": "Bermain", "ndelok": "Melihat", "sinau": "Belajar", 
+            "seneng": "Senang", "mampir": "Singgah", "megah": "Megah", "kondhang": "Terkenal",
+            "kuna": "Kuno", "luhur": "Mulia", "bungah": "Bahagia", "larang": "Mahal",
+            "banyu": "Air", "bening": "Jernih", "tresna": "Cinta", "wujude": "Bentuknya",
+            "enyol": "Kenyal", "sedhep": "Sedap", "abrit": "Merah", "mripat": "Mata"
+        };
+
+        const playlist = [
+            {
+                title: "Ayo Padha Melu",
+                vidId: "RoaeK6QxnVE",
+                lyrics: ["Hey kanca dolan nyang Mojokerto", "Kutha sejarah warisan Majapahit", "Aja lali mampir Trowulan", "Ndelok candhi tikus lan Bajang Ratu", "Ayo sinau karo mlaku-mlaku", "Nembang dolanan ati seneng", "Ayo kabeh padha melu!"],
+                translation: ["Hai teman main ke Mojokerto", "Kota sejarah warisan Majapahit", "Jangan lupa mampir Trowulan", "Melihat candi tikus dan Bajang Ratu", "Ayo belajar sambil jalan-jalan", "Menyanyikan lagu dolanan hati senang", "Ayo semua ikut!"],
+                meaning: "Lagu iki ngajak bocah-bocah supaya nresnani kutha Mojokerto minangka punjer sejarah Majapahit. Pesan morale yaiku rasa handarbeni (rasa memiliki) marang warisan budaya lan semangat sinau sejarah.",
+                quizzes: [
+                    { q: "Mojokerto niku kutha sejarah saking pundi?", a: ["Mataram", "Majapahit", "Singasari"], c: 1 },
+                    { q: "Candhi napa ingkang disebutake ing lagu?", a: ["Borobudur", "Prambanan", "Bajang Ratu"], c: 2 },
+                    { q: "Pripun atine nalika nembang dolanan?", a: ["Susah", "Seneng", "Loro"], c: 1 },
+                    { q: "Ayo sinau karo napa?", a: ["Mangan", "Mlaku-mlaku", "Turu"], c: 1 },
+                    { q: "Kanca-kanca diajak mampir pundi?", a: ["Trowulan", "Surabaya", "Malang"], c: 0 }
+                ]
+            },
+            {
+                title: "Bantheng ireng",
+                vidId: "HQSyvC1tVE8",
+                lyrics: ["Sluku-sluku ngidak bumi", "Gumregah wujud bantheng sakti", "Kendhang muni wirama dadi siji", "Obahing sikil nglawan wedi", "Bantheng ireng tanduk emas sinawang", "Saben obah penonton padha seneng"],
+                translation: ["Berjalan menginjak bumi", "Bangkit dalam wujud banteng sakti", "Kendang berbunyi irama menyatu", "Gerakan kaki melawan rasa takut", "Banteng hitam tanduk emas dipandang", "Setiap bergerak penonton merasa senang"],
+                meaning: "Nggambarake kesenian Bantengan khas Mojokerto. Pesan morale yaiku kita kudu dadi bocah sing kendel (berani) ngadhepi tantangan.",
+                quizzes: [
+                    { q: "Bantheng ireng gadhah tanduk napa?", a: ["Wesi", "Emas", "Kayu"], c: 1 },
+                    { q: "Obahing sikil kanggo nglawan napa?", a: ["Musuh", "Wedi", "Ngantuk"], c: 1 },
+                    { q: "Wirama napa ingkang dadi siji?", a: ["Gitar", "Kendhang", "Suling"], c: 1 },
+                    { q: "Bantheng ireng tanduk emas sinawang tegese?", a: ["Dilihat", "Dijual", "Dibuang"], c: 0 },
+                    { q: "Kesenian napa iki?", a: ["Bantengan", "Reog", "Jathilan"], c: 0 }
+                ]
+            },
+            {
+                title: "Candhi Bajang Ratu",
+                vidId: "bEMUk3QRz3Q",
+                lyrics: ["Ing Trowulan, Mojokerto", "Ana candhi megah kerta", "Jenenge Candi Bajang Ratu", "Peninggalan Raja Jayanegara", "Bajang Ratu, lambang kemuliaan"],
+                translation: ["Di Trowulan, Mojokerto", "Ada candi megah kerta", "Namanya Candi Bajang Ratu", "Peninggalan Raja Jayanegara", "Bajang Ratu, lambang kemuliaan"],
+                meaning: "Ngenalake Gapura Bajang Ratu minangka lambang kemulyaan. Pesan morale yaiku semangat kepemimpinan luhur.",
+                quizzes: [
+                    { q: "Candi Bajang Ratu manggon ing pundi?", a: ["Gedeg", "Pacet", "Trowulan"], c: 2 },
+                    { q: "Bajang Ratu niku peninggalan sapa?", a: ["Hayam Wuruk", "Gajah Mada", "Jayanegara"], c: 2 },
+                    { q: "Bajang Ratu dadi lambang napa?", a: ["Kemuliaan", "Kasedhihan", "Kaperangan"], c: 0 },
+                    { q: "Wujude Bajang Ratu niku napa?", a: ["Patung", "Gapura", "Kolam"], c: 1 },
+                    { q: "Mojokerto kutha apa?", a: ["Pariwisata", "Sejarah", "Pabrik"], c: 1 }
+                ]
+            },
+            {
+                title: "Candhi Brahu",
+                vidId: "GrnzVJ9z_PM",
+                lyrics: ["Candi Brahu ing Trowulan", "Kabupaten Mojokerto", "Tinggalan Raja Majapahit kondhang", "Megah ngadeg, nyimpen crita kuna", "Ayo sinau, budaya Jawi!"],
+                translation: ["Candi Brahu di Trowulan", "Kabupaten Mojokerto", "Peninggalan Raja Majapahit terkenal", "Megah berdiri, menyimpan cerita kuno", "Ayo belajar, budaya Jawa!"],
+                meaning: "Nyritakake Candhi Brahu. Pesan morale yaiku bangga lan gelem nyinaoni sejarah leluhur.",
+                quizzes: [
+                    { q: "Candhi Brahu tinggalan saking pundi?", a: ["Majapahit", "Singasari", "Kediri"], c: 0 },
+                    { q: "Crita napa sing disimpen?", a: ["Crita Lucu", "Crita Kuna", "Crita Anyar"], c: 1 },
+                    { q: "Ayo sinau budaya napa?", a: ["Jawi", "Landa", "Modern"], c: 0 },
+                    { q: "Wonten pundi Candhi Brahu?", a: ["Trowulan", "Bangsal", "Pacet"], c: 0 },
+                    { q: "Candhi Brahu digawe saka napa?", a: ["Bata", "Kayu", "Wesi"], c: 0 }
+                ]
+            },
+            {
+                title: "Candhi Tikus",
+                vidId: "LijFD6n41eU",
+                lyrics: ["Hore candhi tikus Mojokerto", "Bata abang endah ing mata", "Banyu bening aneng tengah candhi", "Tetinggalan jaman Majapahit", "Ayo jaga warisan luhur"],
+                translation: ["Hore candi tikus Mojokerto", "Bata merah indah di mata", "Air jernih ada di tengah candi", "Peninggalan jaman Majapahit", "Ayo jaga warisan luhur"],
+                meaning: "Nggambarake kaendahan Candhi Tikus. Pesan morale yaiku kewajiban njaga warisan luhur.",
+                quizzes: [
+                    { q: "Warna batane Candhi Tikus napa?", a: ["Putih", "Abang", "Ireng"], c: 1 },
+                    { q: "Ana napa ing tengah candhi?", a: ["Sawah", "Banyu bening", "Geni"], c: 1 },
+                    { q: "Jaman pundi candhi iki?", a: ["Majapahit", "Mataram", "Demak"], c: 0 },
+                    { q: "Endah ing napa?", a: ["Kuping", "Mata", "Tangan"], c: 1 },
+                    { q: "Tikus niku napa tegese ing kene?", a: ["Jenenge candhi", "Jenenge kewan", "Jenenge desa"], c: 0 }
+                ]
+            },
+            {
+                title: "Dolanan ing Mojokerto",
+                vidId: "tzBvmOXPjCo",
+                lyrics: ["Mlaku-mlaku in Mojokerto", "Kutha krajan Majapahit biyen", "Omah bata megah katingal", "Ninggalake crita kang gemilang", "Sinambi sinau ati seneng"],
+                translation: ["Jalan-jalan di Mojokerto", "Ibu kota Majapahit dulu", "Rumah bata megah terlihat", "Meninggalkan cerita yang gemilang", "Sambil belajar hati senang"],
+                meaning: "Mojokerto dadi tilas kutha krajan. Sinau sejarah saged nggawe ati bungah.",
+                quizzes: [
+                    { q: "Biyen dadi kutha krajan napa?", a: ["Singasari", "Majapahit", "Landa"], c: 1 },
+                    { q: "Ati pripun pas sinau?", a: ["Sedhih", "Seneng", "Loro"], c: 1 },
+                    { q: "Kutha Mojokerto niku napa?", a: ["Kutha Krajan", "Kutha Sawah", "Kutha Gunung"], c: 0 },
+                    { q: "Omah napa sing katingal megah?", a: ["Omah bata", "Omah kayu", "Omah pasir"], c: 0 },
+                    { q: "Crita napa sing ditinggalake?", a: ["Gemilang", "Biasa", "Ala"], c: 0 }
+                ]
+            },
+            {
+                title: "Dolan Bareng Ing Segaran",
+                vidId: "itycwpykYrg",
+                lyrics: ["Ayo kanca, menyang Trowulan", "Kolam Segaran, jembar tenan", "Bata abang, sejarah jaman", "Banyu bening, ayo seneng-seneng", "Ati bungah, pikirane tenang"],
+                translation: ["Ayo teman, ke Trowulan", "Kolam Segaran, luas sekali", "Bata merah, sejarah jaman", "Air jernih, ayo senang-senang", "Hati bahagia, pikirannya tenang"],
+                meaning: "Ngenalake Kolam Segaran. Pesan morale yaiku njaga karukunan karo kanca.",
+                quizzes: [
+                    { q: "Segaran niku napa?", a: ["Sawah", "Kolam", "Pasar"], c: 1 },
+                    { q: "Pripun kahanane Segaran?", a: ["Cilik", "Jembar tenan", "Mambu"], c: 1 },
+                    { q: "Banyune pripun?", a: ["Bening", "Buthek", "Ireng"], c: 0 },
+                    { q: "Dolan bareng nggawe ati?", a: ["Loro", "Bungah", "Bingung"], c: 1 },
+                    { q: "Wonten pundi panggonane?", a: ["Trowulan", "Pacet", "Surabaya"], c: 0 }
+                ]
+            },
+            {
+                title: "Gapura Wringin Lawang",
+                vidId: "-V7t495fjus",
+                lyrics: ["Dolan ing Mojokerto", "Ndelok gapura Trowulan", "Megah gagah nyenengake ati", "Kaya mlaku ing jaman majapahit", "Sejarah luhur regane larang"],
+                translation: ["Bermain di Mojokerto", "Melihat gapura Trowulan", "Megah gagah menyenangkan hati", "Seperti berjalan di jaman Majapahit", "Sejarah luhur harganya mahal"],
+                meaning: "Gapura Wringin Lawang sing gagah. Sejarah iku barang sing larang regane.",
+                quizzes: [
+                    { q: "Gapura Trowulan niku pripun?", a: ["Cilik", "Megah gagah", "Rusak"], c: 1 },
+                    { q: "Kaya mlaku ing jaman pundi?", a: ["Modern", "Majapahit", "Landa"], c: 1 },
+                    { q: "Regane sejarah niku?", a: ["Murah", "Larang", "Gratis"], c: 1 },
+                    { q: "Gapura napa jenenge?", a: ["Bajang Ratu", "Wringin Lawang", "Tikus"], c: 1 },
+                    { q: "Ing kitha pundi gapura iki?", a: ["Mojokerto", "Jombang", "Kediri"], c: 0 }
+                ]
+            },
+            {
+                title: "Mlaku-mlaku ing Trowulan",
+                vidId: "mrX6WCYGzj4",
+                lyrics: ["Hey hey kanca dolan nyang Mojokerto", "Kutha sejarah warisan Majapahit", "Aja lali mampir Trowulan", "Ayo sinau karo mlaku-mlaku", "Ayo kabeh padha melu"],
+                translation: ["Hai hai teman main ke Mojokerto", "Kota sejarah warisan Majapahit", "Jangan lupa mampir Trowulan", "Ayo belajar sambil jalan-jalan", "Ayo semua ikut"],
+                meaning: "Sinau iku saged mawi mripat langsung ngrasakake peninggalan leluhur.",
+                quizzes: [
+                    { q: "Mojokerto kitha napa?", a: ["Sejarah", "Pasar", "Industri"], c: 0 },
+                    { q: "Ayo mampir pundi?", a: ["Trowulan", "Gedeg", "Bangsal"], c: 0 },
+                    { q: "Sinau karo napa?", a: ["Turu", "Mlaku-mlaku", "Mangan"], c: 1 },
+                    { q: "Warisan saking pundi?", a: ["Singasari", "Majapahit", "Mataram"], c: 1 },
+                    { q: "Ati dadi pripun?", a: ["Seneng", "Sedhih", "Anyel"], c: 0 }
+                ]
+            },
+            {
+                title: "Ondhe-ondhe",
+                vidId: "Agk_rAXmXgE",
+                lyrics: ["Bunder-bunder wujude", "Diuwuri wijen akeh", "Kriuk-kriuk kulit njaba", "Isine kacang ijo legi", "Ondhe-ondhe Mojokerto"],
+                translation: ["Bulat-bulat bentuknya", "Ditaburi wijen banyak", "Kriuk-kriuk kulit luarnya", "Isinya kacang hijau manis", "Onde-onde Mojokerto"],
+                meaning: "Ngenalake panganan khas Ondhe-ondhe minangka identitas kutha Mojokerto.",
+                quizzes: [
+                    { q: "Wujude ondhe-ondhe napa?", a: ["Kotak", "Bunder", "Segitiga"], c: 1 },
+                    { q: "Diuwuri napa?", a: ["Wijen", "Gula", "Mrica"], c: 0 },
+                    { q: "Isine napa?", a: ["Keju", "Kacang ijo", "Coklat"], c: 1 },
+                    { q: "Pripun rasane?", a: ["Pait", "Legi sedhep", "Asam"], c: 1 },
+                    { q: "Ondhe-ondhe khas pundi?", a: ["Mojokerto", "Solo", "Bandung"], c: 0 }
+                ]
+            }
+        ];
+
+        // --- API CORE HANDLER ---
+        async function callGemini(prompt, system = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            systemInstruction: system ? { parts: [{ text: system }] } : undefined
+                        })
+                    });
+                    if (!response.ok) throw new Error();
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "Mboten wonten respon.";
+                } catch (e) {
+                    await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000));
+                }
+            }
+            return "Nyuwun sewu, wonten gangguan koneksi.";
+        }
+
+        // --- NAVIGATION & UI ---
+        let currentIdx = -1;
+        let quizStep = 0;
+        let score = 0;
+
+        function navigate(id) {
+            document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('sec-' + id).classList.remove('hidden');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById('nav-' + id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function switchTab(type) {
+            ['lyric', 'translation', 'meaning'].forEach(t => {
+                document.getElementById('tab-' + t)?.classList.toggle('tab-active', t === type);
+                document.getElementById('tab-' + t)?.classList.toggle('text-gray-400', t !== type);
+                document.getElementById('content-' + t)?.classList.toggle('hidden', t !== type);
+            });
+        }
+
+        function renderPlaylist() {
+            const list = document.getElementById('playlist-list');
+            list.innerHTML = playlist.map((s, i) => `
+                <div onclick="selectSong(${i})" class="p-4 bg-white rounded-2xl flex items-center gap-4 cursor-pointer border-2 transition-all ${currentIdx === i ? 'border-primary shadow-md scale-[1.02] bg-amber-50' : 'border-transparent hover:bg-amber-50'}">
+                    <div class="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center font-black ${currentIdx === i ? 'bg-primary text-white' : 'bg-gray-100 text-gray-400'}">${i+1}</div>
+                    <span class="font-bold text-primary text-[10px] uppercase">${s.title}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectSong(i) {
+            currentIdx = i;
+            renderPlaylist();
+            const s = playlist[i];
+            document.getElementById('current-title').textContent = s.title;
+            document.getElementById('current-info').textContent = "Media Pasinaon Majaswara";
+            document.getElementById('btn-quiz').classList.remove('hidden');
+            document.getElementById('btn-guru-ai').classList.remove('hidden');
+            document.getElementById('learning-content').classList.remove('hidden');
+            const yt = document.getElementById('yt-link-btn');
+            yt.href = `https://youtube.com/shorts/${s.vidId}`;
+            yt.classList.remove('hidden');
+            
+            document.getElementById('content-lyric').innerHTML = s.lyrics.map(l => `<p class="mb-2">${l}</p>`).join('');
+            document.getElementById('content-translation').innerHTML = s.translation.map(l => `<p class="mb-2">${l}</p>`).join('');
+            document.getElementById('meaning-text').textContent = s.meaning;
+            switchTab('lyric');
+        }
+
+        // --- AI FEATURES ---
+        async function searchKamusAI() {
+            const word = document.getElementById('kamus-search').value.trim();
+            if(!word) return;
+            const btnText = document.getElementById('kamus-btn-text');
+            const spinner = document.getElementById('kamus-btn-spinner');
+            const resBox = document.getElementById('kamus-result-ai');
+            
+            btnText.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            resBox.classList.add('hidden');
+
+            const system = "Anda adalah pakar bahasa Jawa. Artikan kata ke Bahasa Indonesia dengan singkat dan berikan contoh kalimatnya dalam bahasa Jawa Ngoko.";
+            const res = await callGemini(`Apa arti kata "${word}"?`, system);
+            
+            document.getElementById('kamus-word').textContent = word;
+            document.getElementById('kamus-meaning').textContent = res;
+            resBox.classList.remove('hidden');
+            btnText.classList.remove('hidden');
+            spinner.classList.add('hidden');
+        }
+
+        function openGuruAI() {
+            document.getElementById('guru-modal').classList.remove('hidden');
+            document.getElementById('guru-modal').classList.add('flex');
+        }
+
+        function closeGuruAI() {
+            document.getElementById('guru-modal').classList.add('hidden');
+            document.getElementById('guru-modal').classList.remove('flex');
+        }
+
+        async function askAI() {
+            const input = document.getElementById('ai-input').value.trim();
+            if(!input) return;
+            const resText = document.getElementById('ai-text');
+            const loading = document.getElementById('ai-loading');
+            
+            document.getElementById('ai-response').classList.remove('hidden');
+            resText.textContent = "";
+            loading.classList.remove('hidden');
+
+            const system = `Anda adalah Guru Bahasa Jawa yang ramah. Anda membahas tembang "${playlist[currentIdx].title}". Jawab dalam Bahasa Jawa Ngoko yang mendidik.`;
+            const res = await callGemini(input, system);
+            
+            resText.textContent = res;
+            loading.classList.add('hidden');
+        }
+
+        // --- QUIZ ---
+        function startQuiz() {
+            quizStep = 0; score = 0;
+            document.getElementById('quiz-content').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+            document.getElementById('quiz-modal').classList.add('flex');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = playlist[currentIdx].quizzes[quizStep];
+            document.getElementById('quiz-q-count').textContent = `Pitakon ${quizStep + 1} saking 5`;
+            document.getElementById('quiz-question').textContent = q.q;
+            document.getElementById('quiz-options').innerHTML = q.a.map((o, i) => `
+                <button onclick="answer(${i})" class="w-full p-4 rounded-2xl border-2 border-gray-100 hover:border-primary font-bold text-left transition-all hover:bg-amber-50">${o}</button>
+            `).join('');
+        }
+
+        function answer(idx) {
+            if (idx === playlist[currentIdx].quizzes[quizStep].c) score += 20;
+            quizStep++;
+            if (quizStep < 5) loadQuestion(); else {
+                document.getElementById('quiz-content').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('final-score').textContent = score;
+                document.getElementById('result-msg').textContent = score >= 80 ? "Pinter banget!" : "Ayo sinau maneh!";
+            }
+        }
+
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('flex'); }
+
+        function renderDictionary() {
+            const grid = document.getElementById('kamus-grid');
+            grid.innerHTML = Object.entries(dictionary).map(([k,v]) => `
+                <div class="bg-white p-4 rounded-2xl border-2 border-amber-50 text-center shadow-sm">
+                    <p class="font-black text-primary text-lg">${k}</p>
+                    <p class="text-xs text-secondary italic">${v}</p>
+                </div>
+            `).join('');
+        }
+
+        window.onload = () => { renderPlaylist(); renderDictionary(); navigate('beranda'); };
+    </script>
+</body>
+</html>
